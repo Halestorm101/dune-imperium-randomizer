@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A solo tabletop setup randomizer for Dune: Imperium, Rise of Ix, and Immortality.">
+<title>Dune: Imperium | Solo Randomizer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="deck.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-banner">
+    <img class="hero-art" src="assets/arrakis-portraits-banner-v3.jpg" width="2172" height="724" alt="Paul and Chani on the left and Duncan Idaho and Gurney Halleck on the right, with a sandworm rising in the distance">
+    <div class="hero-title">
+      <h1>Dune: Imperium</h1>
+      <p>Solo Randomizer</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<nav class="section-nav" aria-label="Jump to section">
+  <a href="#options">Game setup</a>
+  <a href="#imperium-deck">Imperium Deck</a>
+  <a href="#table-setup">Table setup</a>
+</nav>
+<div class="grid">
+<form class="panel" id="options">
+<h2>Game setup</h2>
+<fieldset><legend>Expansions</legend>
+<label><input type="checkbox" id="ix" checked> Rise of Ix</label>
+<label><input type="checkbox" id="imm" checked> Immortality</label>
+</fieldset>
+<label class="strong" for="difficulty">Difficulty</label>
+<select id="difficulty"><option value="0">Mercenary (Novice)</option><option value="1">Sardaukar (Veteran)</option><option value="2">Mentat (Expert)</option><option value="3">Kwisatz Haderach (Expert+)</option></select>
+<fieldset><legend>Solo variants</legend>
+<label><input type="checkbox" id="churn"> Imperium Row Churn <small>Two six-sided dice</small></label>
+<label><input type="checkbox" id="brutal"> Brutal Escalation <small>Extra Rival combat card in Conflict III</small></label>
+<label><input type="checkbox" id="eleven"> Go to 11 <small>Endgame threshold of 11 VP</small></label>
+<label><input type="checkbox" id="epic"> Epic Game Mode Solo <small>12 VP · house variant · requires Rise of Ix</small></label>
+</fieldset>
+<label class="strong" for="deck-mode">Imperium Deck</label>
+<select id="deck-mode">
+  <option value="standard">Standard · all cards</option>
+  <option value="rotation">Rotating mix</option>
+  <option value="fremen">Fremen Bond</option>
+  <option value="trade">Ixian Trade &amp; Tech</option>
+  <option value="research">Tleilaxu Research</option>
+  <option value="gesserit">Bene Gesserit</option>
+  <option value="guild">Spacing Guild</option>
+  <option value="emperor">Emperor</option>
+</select>
+<button class="primary">Generate setup</button>
+</form>
+<section class="panel" aria-labelledby="difficulty-heading">
+<h2 id="difficulty-heading">Difficulty table</h2>
+<div id="summary"></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Compare solo difficulties">
+<table><thead></thead><tbody></tbody></table>
+</div>
+<p class="muted">The Human Player and both Rivals start with 1 water, plus any extras shown above. Rival values apply to each Rival.</p>
+</section>
+</div>
+<section class="panel result" id="result" hidden aria-labelledby="matchup">
+<h2 id="matchup" tabindex="-1">Your matchup</h2>
+<div id="lineup" class="lineup"></div>
+</section>
+<p id="status" class="sr-only" role="status"></p>
+<section class="panel" id="imperium-deck" aria-labelledby="deck-heading">
+<h2 id="deck-heading">Imperium Deck</h2>
+<p id="deck-summary" aria-live="polite"></p>
+<button id="redraw-deck" type="button" hidden>Draw a new deck list</button>
+<details id="deck-details" hidden>
+<summary>Cards to use for this deck</summary>
+<div id="deck-cards" class="deck-cards"></div>
+</details>
+</section>
+<section class="panel" id="table-setup" aria-labelledby="setup-heading">
+<h2 id="setup-heading">Table setup steps</h2>
+<div id="setup-steps"></div>
+</section>
+<details class="panel rulebooks"><summary>Rulebooks</summary>
+<ul><li><a href="https://content.cmpl.org/bg/DuneImperium.pdf">Dune: Imperium</a></li>
+<li><a href="https://dwd-web.s3.us-west-2.amazonaws.com/pdfs/DUNE_IMPERIUM_RISE_OF_IX_Rulebook_22-2-11.pdf">Rise of Ix</a></li>
+<li><a href="https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_IMMORTALITY_Rulebook.pdf">Immortality</a></li></ul>
+</details>
+<footer>Credit where credit is due.<br>Card inventory from <a href="https://github.com/anttttti/DuneBlend">DuneBlend</a>.<br>Unofficial tabletop companion with an original illustrated header. Rulebook diagrams and leader cards from <a href="https://www.direwolfdigital.com/dune-imperium/">Dire Wolf Digital</a> and <a href="https://www.duneimperiumassets.com/assets/leader">Dune Imperium Assets</a>.</footer>
+</main>
+</body>
+</html>
